@@ -1,0 +1,50 @@
+name: dinepro
+description: "DinePro restaurant management app"
+publish_to: 'none'
+version: 1.0.0+5
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_animate: ^4.5.0     
+  google_fonts: ^6.2.1 
+  http: ^1.2.0
+  shared_preferences: ^2.2.2       
+  connectivity_plus: ^7.2.0
+  package_info_plus: ^8.0.0 
+  device_info_plus: ^10.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.13.1 
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/food2.jpg
+    - assets/lisencefd.jpg
+    - assets/menu1.jpg
+    - assets/sales.jpg
+    - assets/summary1.jpg
+    - assets/White-bg-GL.png
+    - assets/White.png
+    - assets/white-logo-only.png
+    - assets/Green.png
+    - assets/logo-only-new.png
+    - assets/LOGO-ONLY-3.png
+   
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/LOGO-ONLY-3.png"
+  adaptive_icon_background: "#3A7D44"
+  adaptive_icon_foreground: "assets/LOGO-ONLY-3.png"
+  remove_alpha_ios: true
+  background_color_ios: "#3A7D44"    
