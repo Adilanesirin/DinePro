@@ -12,6 +12,8 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.example.dinepro
+        provisioning_profile: dinepro_profile
+
       flutter: stable
       xcode: latest
       cocoapods: default
@@ -24,6 +26,7 @@ workflows:
         script: |
           cd ios
           pod install
+          cd ..
 
       - name: Configure code signing
         script: xcode-project use-profiles
