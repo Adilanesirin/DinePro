@@ -1,7 +1,7 @@
 
 workflows:
   dinepro-ios:
-    name: DinePro iOS IPA
+    name: DinePro iOS IPA Build
     max_build_duration: 120
     instance_type: mac_mini_m2
 
@@ -12,15 +12,15 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.example.dinepro
-        provisioning_profile: dinepro_profile
 
       flutter: stable
       xcode: latest
       cocoapods: default
 
     scripts:
-      - name: Get Flutter packages
-        script: flutter pub get
+      - name: Get Flutter dependencies
+        script: |
+          flutter pub get
 
       - name: Install CocoaPods dependencies
         script: |
@@ -28,11 +28,13 @@ workflows:
           pod install
           cd ..
 
-      - name: Configure code signing
-        script: xcode-project use-profiles
+      - name: Set up iOS code signing
+        script: |
+          xcode-project use-profiles
 
       - name: Build DinePro IPA
-        script: flutter build ipa --release
+        script: |
+          flutter build ipa --release
 
     artifacts:
       - build/ios/ipa/*.ipa
