@@ -1,45 +1,35 @@
-
 workflows:
   dinepro-ios:
     name: DinePro iOS IPA Build
     max_build_duration: 120
     instance_type: mac_mini_m2
-
     integrations:
       app_store_connect: Codemagic
-
     environment:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.example.dinepro
-
       flutter: stable
       xcode: latest
       cocoapods: default
-
     scripts:
       - name: Get Flutter dependencies
         script: |
           flutter pub get
-
       - name: Install CocoaPods dependencies
         script: |
           cd ios
           pod install
           cd ..
-
       - name: Set up iOS code signing
         script: |
           xcode-project use-profiles
-
       - name: Build DinePro IPA
         script: |
           flutter build ipa --release --export-options-plist=/Users/builder/export_options.plist
-
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
-
     publishing:
       app_store_connect:
         auth: integration
