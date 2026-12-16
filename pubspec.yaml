@@ -40,11 +40,11 @@ flutter:
     - assets/logo-only-new.png
     - assets/LOGO-ONLY-3.png
    
-flutter_icons:
+flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/LOGO-ONLY-3.png"
-  adaptive_icon_background: "#3A7D44"
-  adaptive_icon_foreground: "assets/LOGO-ONLY-3.png"
+  image_path: "assets/green-bg-WL.png"
   remove_alpha_ios: true
-  background_color_ios: "#3A7D44"    
+  background_color_ios: "#3A7D44"
+  adaptive_icon_background: "#3A7D44"
+  adaptive_icon_foreground: "assets/green-bg-WL.png"
